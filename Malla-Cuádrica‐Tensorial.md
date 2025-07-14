@@ -43,11 +43,13 @@
 
 ```cpp
 inline Vector3d VCClusterAnisoQuad::center() {
-    Matrix3d A = sumK + sumE.head<3>().leftCols<3>();   // ΣK + ΣE(3×3)
+    Matrix3d A = sumK + sumE.head<3>().leftCols<3>();   
     if (A.determinant() == 0) return VCClusterAniso::center(); // fallback
-    Vector3d b = sumKPos;                               // Σ(K·x)
+    Vector3d b = sumKPos;                           
     return A.inverse() * b;
 }
+
+```
 
 ### Energía dual
 
@@ -66,6 +68,8 @@ double VCClusterAnisoQuad::energy() {
     return E_total;
 }
 
+```
+
 ## Ejemplo de uso
 
 ```cpp
@@ -83,5 +87,3 @@ double VCClusterAnisoQuad::energy() {
     }
 ```
 
-```
-```
